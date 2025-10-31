@@ -1,0 +1,130 @@
+;mode800
+;gameid trabalhoacessibilidade
+; Above: screen resolution, global variable starting number & save directory directives
+
+; ========== BEGIN DEFINITION BLOCK ==========
+; Label to mark the beginning of the definition block
+*define
+
+; Look for arc.nsa archive (disabled)
+;nsa
+
+; Enable global variables (disabled)
+;globalon
+
+; Basic settings
+language english
+versionstr "Clover Basilisk PROLOGUE"," v0.01"
+caption "Clover Basilisk PROLOGUE"
+
+; Set lookback buttons
+lookbackbutton "assets/uoncur.bmp","assets/uoffcur.bmp","assets/doncur.bmp","assets/doffcur.bmp"
+
+; Set basic right-click menu
+rmenu "`Save",save,"`Load",load,"`Log",lookback
+
+; Aliases for BGs, sprites, BGMs, SFX
+stralias bg_alley,"bg/01.jpg"
+stralias bg_street,"bg/02.jpg"
+stralias bg_moon,"bg/03.jpg"
+stralias bg_flowerfield,"bg/flowerfield.png"
+stralias bg_chairpiledaytime,"bg/chairpiledaytime.png"
+stralias bg_chairpilesunrise,"bg/chairpilesunrise.png"
+stralias sp_girl1,":a;sprites/character1.png"
+stralias sp_girl2,":a;sprites/character2.png"
+stralias sp_makinormal,":a;sprites/maki_defaultsprite.png"
+stralias sp_chialeft,":a;sprites/Chia/LeftLook.png"
+stralias sp_chiaright,":a;sprites/Chia/RightLook.png"
+stralias sp_chiasmug,":a;sprites/Chia/SmugTooth.png"
+stralias sp_chiawink,":a;sprites/Chia/WinkSmile.png"
+stralias sp_chianeutralsmile,":a;sprites/Chia/NeutralSmile.png"
+stralias sp_tammyneutral,":a;sprites/Tammy/Neutral.png"
+stralias sp_tammyhappyright,":a;sprites/Tammy/Happy.png"
+stralias sp_tammyhappycenter,":a;sprites/Tammy/HappyCenter.png"
+stralias sp_tammyconcernright,":a;sprites/Tammy/ConcernRight.png"
+stralias sp_tammyconcernneutral,":a;sprites/Tammy/ConcernNeutral.png"
+stralias sp_tammyangry,":a;sprites/Tammy/Angry.png"
+stralias sp_lulugalant,":a;sprites/Lulu/Galant.png"
+stralias sp_hyzeneutral,":a;sprites/Hyze/Neutral.png"
+stralias sp_uwursula,":a;sprites/Ursula/UWU.png"
+stralias sp_miontoko,":l;sprites/miontoko.png"
+stralias bgm_Hope,"bgm/Hope.mp3"
+stralias bgm_Hane,"bgm/HANE.mp3"
+stralias bgm_satoker,"bgm/higupenismusic.mp3"
+stralias bgm_higurashi,"bgm/higurashi.mp3"
+stralias sfx_hit,"sfx/hit.mp3"
+stralias sfx_thunder,"sfx/thunder.mp3"
+stralias sfx_whack,"sfx/WHACK.mp3"
+
+; Defining effects
+effect 2,6,1000  ; 1-second left-moving curtain
+effect 3,10,2000 ; 2-second pixelwise crossfade
+; ========== END DEFINITION BLOCK ==========
+
+; Command which causes the engine to switch from definition to program block
+game
+
+; ========== BEGIN PROGRAM BLOCK ==========
+; Label to mark the beginning of the program block
+*start
+
+; Make text scale properly
+setwindow 16,16,30,20,26,26,0,2,20,1,1,#999999,0,0,799,599
+
+; Set animated clickwait cursors
+setcursor 0,":l/4,200,0;assets/cursor0.bmp",3,8
+setcursor 1,":l/4,200,0;assets/cursor1.bmp",5,12
+
+bg bg_chairpiledaytime,1
+
+bgm bgm_Hane
+
+ld l,sp_tammyhappycenter,1
+`"Ah, você precisa 'apresentar um protótipo', então?"@
+`Tammy tinha em seu rosto a expressão genuina de alguém que estava sendo paga a dar uma apresentação.@
+ld r,sp_chiasmug,1
+`"É, isso que o autor quer fazer pelo menos. Onde já se viu querer apresentar trabalho de acessibilidade com engine de visual novel."@
+ld l,sp_tammyconcernright,1
+`"Você não sabe, talvez o autor esteja com problema."@
+ld r,sp_chiawink,1
+`"Ou o laptop velho dele não rode mais nada!"\
+ld l,sp_tammyhappycenter,1
+`"Mas mesmo assim dá pra fazer bastante coisa. Esse é o ponto positivo de usar uma engine tão velha. Dá pra rodar em quase qualquer máquina e assim quase qualquer pessoa pode usar.@
+`"O autor ta acostumado com não poder jogar quase nada, então ele aprecia muito esse tipo de coisa."@
+`"Sabe como é, limitação leva a criatividade!"\
+`"E ONScripter é uma engine que tem uma história bem longa quanto a isso. Uma engine que foi usada por muito autor independente que não tinha dinheiro e queria começar mesmo assim."@
+ld r,sp_chiasmug,1
+`"Até o cara que ta escrevendo Silent Hill começou foi fazendo jogo nessa engine."@
+ld l,sp_tammyconcernright,1
+`"...É, ele começou fazendo jogo nessa engine mesmo."\
+ld r,sp_chialeft,1
+`"Que foi?"@
+ld l,sp_tammyconcernneutral,1
+`"Não é nada não. É só bizarro escutar alguém chamar ele de 'o cara que ta escrevendo Silent Hill'."\
+ld r,sp_chialeft,1
+`"Tu fala como se fosse uma coisa ruim."@
+cl r,1
+ld c,sp_chialeft,1
+`"Tipo, se ele tivesse feito algum material ilicito ou algo do ti-@
+mp3 sfx_whack
+cl c,1
+`"AI!"\
+`E assim, tal como o escorpião que ela era, Chia Primavera havia caido no chão.
+
+bgm bgm_satoker
+
+ld l,sp_tammyangry,1
+`"TOMA JUIZO, GAROTA!@
+`"ISSO É TRABALHO DE FACULDADE!@
+`"O QUE TU QUER QUE O PROFESSOR VEJA?!"\
+cl l,1
+ld c,sp_tammyangry,1
+`"POXA TAMO COM TRABALHO PRA ENTREGAR HOJE E VOCÊ FICA FAZENDO PALHAÇADA! ACHANDO QUE É MOLE? TRABALHO DE ACESSIBILIDADE E DO JEITO QUE TU AGE PARECE QUE O QUE TU QUER FAZER ACESSÍVEL É O MEU SOCO NA SUA BARRIGA!"@
+`E assim Tammy continuava, entrando em um monologo que seria longo demais para poder ser retratado dentro deste protótipo.\
+
+bg white,8
+
+`Era verdadeiramente impressionante. Como que duas pessoas podiam gastar tanto tempo indo fora do tópico.
+
+end
+; ========== END PROGRAM BLOCK ==========
